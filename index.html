@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Dayana ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- Estilos Generales --- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(180deg, #ffe6e9 0%, #ffd1d9 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #d63384;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            width: 85%;
+            max-width: 480px;
+            height: 85vh;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            text-align: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            margin-top: 0;
+            color: #ff4d6d;
+            flex-shrink: 0;
+        }
+
+        /* --- Contenido con Scroll --- */
+        .scroll-content {
+            width: 100%;
+            overflow-y: auto;
+            text-align: left;
+            padding-right: 5px;
+            margin-bottom: 10px;
+            flex-grow: 1;
+            scrollbar-width: thin;
+            scrollbar-color: #ffb3c1 #fff;
+        }
+
+        .letter-text p {
+            font-size: 1.05em;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: #d63384;
+            font-weight: 600;
+        }
+
+        /* --- Botones --- */
+        .btn {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(255, 77, 109, 0.3);
+        }
+
+        .btn:hover {
+            background-color: #d63384;
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #ff4d6d;
+            border: 2px solid #ff4d6d;
+            padding: 8px 20px;
+            font-size: 0.9em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        /* --- Estilos del Wallpaper (Vista previa) --- */
+        .wallpaper-preview {
+            width: 100%;
+            max-height: 250px;
+            object-fit: contain;
+            border-radius: 15px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: 3px solid #ffebef;
+            background-color: #fff0f3;
+        }
+
+        /* --- Diapositivas --- */
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+        }
+        .slide.active { display: flex; }
+
+        /* --- Pixel Art --- */
+        .pixel-art-container {
+            width: 100%;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 10px 0;
+            flex-shrink: 0;
+        }
+        .pixel-canvas { width: 5px; height: 5px; background: transparent; }
+        .rosas-pixel {
+             box-shadow: 
+                0 40px 0 #006400, 0 50px 0 #006400, -20px 30px 0 #2E8B57, 20px 30px 0 #2E8B57,
+                0 10px 0 #DC143C, 0 0 0 #FF0000, -10px 10px 0 #FF0000, 10px 10px 0 #FF0000, 0 20px 0 #8B0000,
+                0 -30px 0 #FF69B4, 0 -20px 0 #FF1493, -10px -30px 0 #FF1493, 10px -30px 0 #FF1493,
+                -30px 0 0 #8B0000, -40px 10px 0 #DC143C, -30px 10px 0 #DC143C, -20px 10px 0 #DC143C,
+                30px 0 0 #8B0000, 40px 10px 0 #DC143C, 30px 10px 0 #DC143C, 20px 10px 0 #DC143C;
+        }
+
+        /* --- Fondo Animado --- */
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.15);
+            z-index: -1;
+            font-size: 4rem;
+            animation: float 6s infinite ease-in-out;
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-heart" style="top: 5%; left: 5%;">❤️</div>
+    <div class="bg-heart" style="bottom: 5%; right: 5%;">❤️</div>
+    <div class="bg-heart" style="top: 20%; right: 20%;">💖</div>
+    <div class="bg-heart" style="bottom: 20%; left: 10%;">💕</div>
+
+    <div class="card">
+        
+        <div class="slide active" id="slide1" style="justify-content: center; align-items: center;">
+            <h1 style="font-size: 3em;">Dayana...</h1>
+            <p style="font-size: 1.3em;">Tengo algo muy especial que decirte hoy.</p>
+            <div style="font-size: 5rem; margin: 30px;">💌</div>
+            <button class="btn" onclick="nextSlide(2)">Abrir Carta</button>
+        </div>
+
+        <div class="slide" id="slide2">
+            <h1>Para ti ❤️</h1>
+            
+            <div class="scroll-content">
+                <div class="letter-text">
+                    <p>Olí, discúlpame por no poder estar contigo el día de hoy, me gustaría poder estar contigo las 24 horas del día, pero tú no quieres :(.</p>
+                    <p>Bueno quiero decirte que de verdad para mí significas mucho, y creo que es algo obvio lo mucho que me gustas. Es decir, hasta lo más mínimo que haces me afecta, no sé, es algo que me da miedo pero también me gusta, sentir tanto por ti.</p>
+                    <p>Literalmente <span class="highlight">daría hasta mi vida por ti</span> y es que tú eres mi vida, ya no puedo verme sin ti y estoy dispuesto en serio a lo que sea para poder estar contigo y eso es lo único que quiero.</p>
+                    <p>Ush bueno recuerda en serio lo valiosa y preciada que eres para mí, quiero verte crecer y cumplir todas tus metas, y quiero que seas parte de las mías. Sé que aún nos queda una vida por delante pero creo que mi vida no sería vida si no estás tú en ella.</p>
+                    <p>Te quiero, te amo, y todo sentimiento que demuestre que te tengo afecto lo siento por ti. Al final solo quiero que seamos tú y yo el resto de la vida.</p>
+                    <p><strong>Bueno en fin...</strong> recuerda que siempre seré para ti, siempre estaré. <span class="highlight">Yo ya no soy yo, soy alguien más que vive por y para ti</span>.</p>
+                    <p>Así que siempre estaré, no sé si tenga algún valor o algo para ti, pero siempre estaré. No tendrás que pelear ni discutir con nadie por mí, porque soy solo para ti y nadie más tendrá de algún modo derecho sobre mí, además de ti.</p>
+                    <p style="text-align: center; font-weight: bold; margin-top: 30px;">Te quiero mucho, mi corazón de melón. 🍈❤️</p>
+                </div>
+                <div class="pixel-art-container">
+                    <div class="pixel-canvas rosas-pixel"></div>
+                </div>
+            </div>
+
+            <button class="btn" onclick="nextSlide(3)">Tengo un regalito más...</button>
+        </div>
+
+        <div class="slide" id="slide3">
+            <h1>Un regalo para ti... 🎁</h1>
+            
+            <div class="scroll-content" style="text-align: center;">
+                <p>Te hice este fondo de pantalla para que no seas espectadora y veas lo mucho que te quiero.</p> 
+                <p>Que sepas que en todo momento pienso en ti y haré siempre todo lo posible para que te sientas especial, porque para mí lo eres. 💖</p>
+                
+                <img src="https://drive.google.com/uc?export=view&id=19fo7PA_tBDW2YwVCHbhFpuNGkYYNzCjB" alt="Fondo sorpresa" class="wallpaper-preview" onerror="this.style.display='none'">
+                
+                <p style="font-size: 0.9em; color: #888; margin-top:5px;">(Si la imagen no carga aquí, toca el botón de abajo)</p>
+            </div>
+
+            <a href="https://drive.google.com/file/d/1eH4YxattaDUuaycZGFDOZw9bxixM8va5/view?usp=drivesdk" target="_blank" class="btn">Ver Fondo Aquí 📲</a>
+            
+            <button class="btn-secondary" onclick="location.reload()">Ver todo de nuevo ↺</button>
+        </div>
+
+    </div>
+
+    <script>
+        function nextSlide(slideNumber) {
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            const nextSlide = document.getElementById('slide' + slideNumber);
+            if (nextSlide) {
+                nextSlide.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
